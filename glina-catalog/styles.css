@@ -1,0 +1,624 @@
+/* =========================================================
+   GLINA — секция каталога
+   Чистый HTML/CSS, без UI-китов. Дизайн-токены ниже.
+   ========================================================= */
+
+:root {
+  /* Палитра — тёплая нейтральная, «глиняная» */
+  --bg:        #f6f3ee;
+  --surface:   #ffffff;
+  --ink:       #20201d;   /* основной текст */
+  --ink-soft:  #6c675f;   /* вторичный текст */
+  --line:      #e7e1d8;   /* тонкие границы */
+  --accent:    #a85c3c;   /* терракота */
+  --accent-ink:#8c4a2e;
+  --sale:      #9a3b2e;
+
+  /* Тон-плитки под товар (мягкие фоны медиа-области) */
+  --t1: #ece4d8;
+  --t2: #e6e9e1;
+  --t3: #efe6dc;
+  --t4: #e8e3da;
+  --t5: #ebe2d4;
+  --t6: #e7e8e2;
+
+  /* Типографика */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Скругления и тени */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --shadow-1: 0 1px 2px rgba(32, 32, 29, .04);
+  --shadow-2: 0 18px 40px -22px rgba(32, 32, 29, .35);
+
+  /* Шкала отступов (8px-ритм) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+
+  --container: 1200px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+/* =========================================================
+   Шапка
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 243, 238, .82);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  min-height: 72px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: .14em;
+}
+.logo__mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--bg), 0 0 0 1px var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: var(--sp-5);
+  margin-inline: auto;
+}
+.nav__link {
+  position: relative;
+  font-size: 15px;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  transition: color .2s var(--ease);
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s var(--ease);
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link:hover::after,
+.nav__link--active::after { transform: scaleX(1); }
+.nav__link--active { color: var(--ink); }
+
+.header__actions { display: flex; gap: var(--sp-2); }
+.icon-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.icon-btn:hover { background: rgba(168, 92, 60, .1); color: var(--accent-ink); }
+.icon-btn svg {
+  width: 21px; height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn__count {
+  position: absolute;
+  top: 4px; right: 4px;
+  min-width: 17px; height: 17px;
+  padding: 0 4px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+/* =========================================================
+   Секция каталога
+   ========================================================= */
+.catalog { padding-block: clamp(48px, 8vw, 96px); }
+
+.catalog__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-8);
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: var(--sp-4);
+}
+
+.catalog__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 5.2vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -.01em;
+}
+
+.catalog__lead {
+  max-width: 46ch;
+  margin-top: var(--sp-5);
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+/* Фильтры-чипсы */
+.filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.chip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: all .2s var(--ease);
+}
+.chip:hover { color: var(--ink); border-color: #cfc7ba; transform: translateY(-1px); }
+.chip--active {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.chip--active:hover { color: #fff; transform: none; }
+
+/* =========================================================
+   Сетка карточек
+   ========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.4vw, 36px);
+}
+
+.card { display: flex; flex-direction: column; }
+
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  transition: box-shadow .35s var(--ease), transform .35s var(--ease);
+}
+.card:hover .card__media {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2);
+}
+
+/* Фоновые тона */
+.tone-1 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t1) 78%); }
+.tone-2 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t2) 78%); }
+.tone-3 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t3) 78%); }
+.tone-4 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t4) 78%); }
+.tone-5 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t5) 78%); }
+.tone-6 { background: radial-gradient(120% 90% at 50% 18%, #fff 0%, var(--t6) 78%); }
+
+/* Иллюстрация товара (SVG-линия) */
+.ware {
+  width: 62%;
+  height: auto;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .5s var(--ease);
+}
+.card:hover .ware { transform: scale(1.05) rotate(-1deg); }
+
+/* Бейджи */
+.badge {
+  position: absolute;
+  top: var(--sp-4); left: var(--sp-4);
+  z-index: 3;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .9);
+  border-radius: 999px;
+  box-shadow: var(--shadow-1);
+}
+.badge--new { color: #fff; background: var(--accent); }
+.badge--sale { color: #fff; background: var(--sale); }
+
+/* Кнопка избранного */
+.wish {
+  position: absolute;
+  top: var(--sp-3); right: var(--sp-3);
+  z-index: 3;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .25s var(--ease), transform .25s var(--ease), background .2s, color .2s;
+}
+.wish svg {
+  width: 19px; height: 19px;
+  fill: none; stroke: var(--ink);
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.card:hover .wish, .wish:focus-visible { opacity: 1; transform: translateY(0); }
+.wish:hover { background: #fff; color: var(--sale); }
+.wish:hover svg { stroke: var(--sale); fill: rgba(154, 59, 46, .15); }
+
+/* Кнопка «В корзину» — выезжает снизу медиа */
+.add {
+  position: absolute;
+  left: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4);
+  z-index: 3;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--r-sm);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), background .2s var(--ease);
+}
+.add:hover { background: var(--accent-ink); }
+.card:hover .add { opacity: 1; transform: translateY(0); }
+.add:focus-visible { opacity: 1; transform: translateY(0); }
+
+/* Тело карточки */
+.card__body { padding-top: var(--sp-4); }
+.card__cat {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.card__name {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.card__name a { transition: color .2s var(--ease); }
+.card__name a:hover { color: var(--accent-ink); }
+
+.card__row {
+  margin-top: var(--sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.price { display: flex; align-items: baseline; gap: var(--sp-2); }
+.price__now { font-size: 16px; font-weight: 600; }
+.price__old {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+/* Цветовые кружки */
+.swatches { display: inline-flex; gap: 6px; }
+.swatch {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+  transition: transform .18s var(--ease);
+}
+.swatch:hover { transform: scale(1.18); }
+
+/* Низ секции */
+.catalog__foot {
+  margin-top: var(--sp-8);
+  display: flex;
+  justify-content: center;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 30px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  transition: all .25s var(--ease);
+}
+.btn-outline:hover {
+  color: #fff;
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* Состояние «в избранном» */
+.wish.is-active svg { stroke: var(--sale); fill: rgba(154, 59, 46, .22); }
+.wish.is-active { opacity: 1; transform: translateY(0); }
+
+/* Кнопка «В корзину» после добавления */
+.add.is-added { background: var(--accent); }
+
+/* Скрытие карточек фильтром / «весь каталог».
+   Видимость полностью управляется JS через .is-hidden;
+   доп. карточки приходят из HTML уже с .is-hidden (без мигания при загрузке). */
+.is-hidden { display: none !important; }
+
+/* Пустая категория */
+.catalog__empty {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 16px;
+  padding-block: var(--sp-7);
+}
+
+/* Главная (тёмная) кнопка — переиспользуем в корзине */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--r-sm);
+  transition: background .2s var(--ease), transform .15s var(--ease);
+}
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-primary:active { transform: translateY(1px); }
+
+/* =========================================================
+   Корзина (выезжающая панель)
+   ========================================================= */
+.cart {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cart.is-open { visibility: visible; pointer-events: auto; }
+
+.cart__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 32, 29, .42);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+.cart.is-open .cart__overlay { opacity: 1; }
+
+.cart__panel {
+  position: absolute;
+  top: 0; right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  box-shadow: -24px 0 60px -30px rgba(32, 32, 29, .5);
+  transform: translateX(100%);
+  transition: transform .4s var(--ease);
+}
+.cart.is-open .cart__panel { transform: translateX(0); }
+
+.cart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.cart__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+}
+
+.cart__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-4) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.cart__empty {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: var(--sp-6);
+  color: var(--ink-soft);
+}
+.cart.has-items .cart__empty { display: none; }
+.cart.has-items .cart__list { display: flex; }
+.cart:not(.has-items) .cart__list { display: none; }
+
+/* Позиция в корзине */
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.cart-item__media {
+  width: 64px; height: 64px;
+  border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.cart-item__media .ware {
+  width: 64%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cart-item__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.cart-item__price { margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
+
+.qty {
+  margin-top: var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 2px;
+}
+.qty button {
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  color: var(--ink);
+  transition: background .15s var(--ease);
+}
+.qty button:hover { background: rgba(168, 92, 60, .12); color: var(--accent-ink); }
+.qty__val { min-width: 24px; text-align: center; font-size: 14px; font-weight: 600; }
+
+.cart-item__remove {
+  align-self: start;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.cart-item__remove:hover { background: rgba(154, 59, 46, .12); color: var(--sale); }
+.cart-item__remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.cart__foot {
+  padding: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+.cart__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+  font-size: 15px;
+}
+.cart__total span:last-child {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+.cart__note {
+  margin-top: var(--sp-3);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   Адаптив
+   ========================================================= */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .nav { display: none; }            /* в мобильной версии прячем меню */
+  .catalog__head { margin-bottom: var(--sp-7); }
+}
+
+@media (max-width: 560px) {
+  .header__inner { gap: var(--sp-4); }
+  .grid { grid-template-columns: 1fr; gap: 28px; }
+  .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .chip { flex: 0 0 auto; }
+  /* На мобиле действия всегда видны — наведения нет */
+  .wish { opacity: 1; transform: none; }
+  .add { opacity: 1; transform: none; }
+  .card__media { aspect-ratio: 1 / 1; }
+}
+
+/* Уважение к настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .card:hover .card__media,
+  .card:hover .ware,
+  .btn-outline:hover { transform: none; }
+}
